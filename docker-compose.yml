@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres
+    volumes:
+      - pg_data:/var/lib/postgresql/data/
+      - ./database/config.sql:/docker-entrypoint-initdb.d/1config.sql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/2schema.sql
+      - ./database/permissions.sql:/docker-entrypoint-initdb.d/3permissions.sql
+      - ./database/realData.sql:/docker-entrypoint-initdb.d/4realData.sql
+      - ./database/users.sql:/docker-entrypoint-initdb.d/5users.sql
+    env_file:
+      - ./.env
+    ports:
+      - "5432:5432"
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./logs:/app/logs
+    env_file:
+      - ./.env
+    command: yarn dev
+volumes:
+  pg_data: {}
+
+# docker compose up --build
+# -d to run in the background
+# docker compose down -v to remove the volumes

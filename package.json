@@ -1,0 +1,36 @@
+{
+  "name": "pylon",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "mtomazella",
+  "license": "MIT",
+  "scripts": {
+        "build": "tsc",
+        "start": "node dist/index.js",
+        "dev": "nodemon --watch 'src/**/*.ts' --exec 'ts-node -r tsconfig-paths/register' src/index.ts",
+        "lint": "eslint 'src/**/*.ts'",
+        "generateUsers": "node ./database/generateUserSql.js"
+  },
+  "dependencies": {
+        "@types/bcrypt": "^6.0.0",
+        "@types/cors": "^2.8.19",
+        "bcrypt": "^6.0.0",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.7",
+        "express": "^5.1.0",
+        "jose": "^6.0.11",
+        "postgres": "^3.4.5",
+        "winston": "^3.17.0",
+        "winston-daily-rotate-file": "^5.0.0"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.1",
+        "@types/node": "^22.14.0",
+        "eslint": "^9.23.0",
+        "nodemon": "^3.1.9",
+        "prettier": "^3.5.3",
+        "ts-node": "^10.9.2",
+        "tsconfig-paths": "^4.2.0",
+        "typescript": "^5.8.2"
+    }
+}

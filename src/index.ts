@@ -1,0 +1,22 @@
+import express from 'express'
+import cors from 'cors'
+
+import config from './config'
+import { router } from './routes'
+import { systemLogger } from 'config/logger'
+
+const app = express()
+
+app.use(cors())
+app.use(express.json({ limit: '10mb' }))
+app.use(express.urlencoded({ extended: true }))
+app.use((req, res, next) => {
+    systemLogger.info(`Request: ${req.method} ${req.url}`)
+    next()
+})
+
+app.use(router)
+
+app.listen(config.port, '0.0.0.0', () => {
+    console.log(`Server is running on port ${config.port}`)
+})
